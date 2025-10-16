@@ -73,3 +73,23 @@ def post_delete(request, pk):
         messages.success(request, f"Post `{post.title}` was deleted")
         return redirect('post_list')
     return render(request, 'post_confirm_delete.html', {'post': post})
+
+
+def post_detail(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    # instantiate an empty form or bound form on POST
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post
+            comment.save()
+            # prevent form resubmission: redirect back to post detail
+            return redirect(reverse('pages:post_detail', args=[post.pk]) + "#comments")
+    else:
+        form = CommentForm()
+
+    return render(request, 'pages/post_detail.html', {
+        'post': post,
+        'form': form,
+    })

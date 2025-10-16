@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <div class="post-body">{{ post.body|linebreaks }}</div>
+</article>
+
+<section id="comments" class="comments">
+  <h2>Comments ({{ post.comments.count }})</h2>
+
+  {% for comment in post.comments.all %}
+    <div class="comment">
+      <p class="meta"><strong>{{ comment.author_name }}</strong> • {{ comment.created_at|date:"M d, Y H:i" }}</p>
+      <div class="comment-body">{{ comment.body|linebreaks }}</div>
+    </div>
+  {% empty %}
+    <p>No comments yet — be the first!</p>
+  {% endfor %}
+</section>
+
+<section class="comment-form">
+  <h3>Leave a comment</h3>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {# non-field errors #}
+    {% if form.non_field_errors %}
+      <div class="form-errors nonfield">
+        {% for err in form.non_field_errors %}
+          <p>{{ err }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="form-row {% if form.author_name.errors %}has-error{% endif %}">
+      <label for="{{ form.author_name.id_for_label }}">Name</label>
+      {{ form.author_name }}
+      {% for err in form.author_name.errors %}
+        <p class="field-error">{{ err }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="form-row {% if form.body.errors %}has-error{% endif %}">
+      <label for="{{ form.body.id_for_label }}">Comment</label>
+      {{ form.body }}
+      {% for err in form.body.errors %}
+        <p class="field-error">{{ err }}</p>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn">Submit comment</button>
+  </form>
+</section>
+{% endblock %}

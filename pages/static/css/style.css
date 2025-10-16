@@ -1,3 +1,22 @@
 body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
 nav a { margin-right: .75rem; text-decoration: none; }
 h1 { margin: 0 0 1rem; }
+.form-row { margin-bottom: 1rem; }
+.form-row.has-error input,
+.form-row.has-error textarea {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229,57,53,0.08);
+}
+.field-error {
+  color: #e53935;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+.form-errors.nonfield {
+  background: #fff3f3;
+  border: 1px solid #f5c2c2;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  color:#7a1b1b;
+  border-radius: 6px;
+}
